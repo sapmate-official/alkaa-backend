@@ -1,4 +1,6 @@
-        export const allowedOrigins = [
+const clientOrigin = process.env.CLIENT_URL?.trim().replace(/\/+$/, '')
+
+export const allowedOrigins = [
     'http://localhost:3000',
     'http://localhost:5173',
     'http://localhost:5174',
@@ -17,7 +19,8 @@
     "https://api.alkaa.online" ,
     "https://alkaa.vercel.app",
     "https://alkaa-frontend-test.vercel.app",
-    "https://alkaa-admin-test.vercel.app"
+    "https://alkaa-admin-test.vercel.app",
+    ...(clientOrigin ? [clientOrigin] : [])
 ]
 
 export const corsOptions = {
